@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas — UX/UI</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>Gestor de Tareas</h1>
+    <p class="ayuda">Organiza tus pendientes diarios de forma clara y accesible.</p>
+
+    <form id="form-tarea" novalidate>
+      <fieldset>
+        <legend>1. Nueva tarea</legend>
+        <label for="tarea">Descripción de la tarea</label>
+        <input id="tarea" type="text" placeholder="Ej. Entregar laboratorio 11" required>
+
+        <label for="prioridad">Prioridad</label>
+        <select id="prioridad">
+          <option value="Alta">Alta</option>
+          <option value="Media" selected>Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+      </fieldset>
+
+      <p id="mensaje" class="mensaje" role="status"></p>
+
+      <div class="acciones">
+        <button type="submit" id="btn-agregar" class="boton-principal" disabled>Agregar tarea</button>
+        <button type="button" id="btn-limpiar" class="boton-secundario">Limpiar lista</button>
+      </div>
+    </form>
+
+    <section class="bloque-lista" aria-labelledby="subtitulo-lista">
+      <h2 id="subtitulo-lista">2. Tareas pendientes (<span id="total">0</span>)</h2>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
